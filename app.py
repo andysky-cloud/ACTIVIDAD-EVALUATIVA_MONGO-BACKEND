@@ -24,5 +24,13 @@ def cantidadAprendices():
     })
 
 
+@app.route("/api/campos")
+def campos():
+    documento = coleccion.find_one()
+    return jsonify(list(documento.keys()))
+
+
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=True, use_reloader=False)
+
+
