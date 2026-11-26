@@ -77,6 +77,28 @@ def aprendicesADSO():
         }
     ))
 
+
+@app.route("/api/aprendicesFicha/<int:ficha>/<int:cantidad>")
+def aprendicesFicha(ficha, cantidad):
+
+    aprendices = list(coleccion.find(
+        {
+            "FICHA": ficha,
+            "ESTADO_APRENDIZ": "Por certificar"
+        },
+        {
+            "_id": 0,
+            "FICHA": 1,
+            "PROGRAMA": 1,
+            "NUMERO_DOCUMENTO": 1,
+            "NOMBRE": 1,
+            "PRIMER_APELLIDO": 1,
+            "SEGUNDO_APELLIDO": 1
+        }
+    ).sort("PRIMER_APELLIDO", -1).limit(cantidad))
+
+    return jsonify(aprendices)
+
     return jsonify(aprendices)
 
 if __name__ == "__main__":
