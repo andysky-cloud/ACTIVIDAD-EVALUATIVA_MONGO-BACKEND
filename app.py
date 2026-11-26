@@ -60,5 +60,24 @@ def programasPorNivel(nivel):
     return jsonify(programas)
 
 
+@app.route("/api/aprendicesADSO")
+def aprendicesADSO():
+
+    aprendices = list(coleccion.find(
+        {
+            "PROGRAMA": "ANALISIS Y DESARROLLO DE SOFTWARE.",
+            "ESTADO_APRENDIZ": "Certificado"
+        },
+        {
+            "_id": 0,
+            "FICHA": 1,
+            "NOMBRE": 1,
+            "PRIMER_APELLIDO": 1,
+            "SEGUNDO_APELLIDO": 1
+        }
+    ))
+
+    return jsonify(aprendices)
+
 if __name__ == "__main__":
     app.run(debug=True, use_reloader=False)
