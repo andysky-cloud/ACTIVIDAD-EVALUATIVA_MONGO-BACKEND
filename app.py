@@ -151,7 +151,27 @@ def cantidadAprendicesPowerBI():
     })
 
 
+@app.route("/aprendicesPorEstado")
+def aprendicesPorEstado():
 
+    estados = coleccion.aggregate([
+        {
+            "$match": {
+                "FICHA": 3312932
+            }
+        },
+        {
+            "$group": {
+                "_id": "$ESTADO_APRENDIZ",
+                "Cantidad": {"$sum": 1}
+            }
+        },
+        {
+            "$sort": {"_id": 1}
+        }
+    ])
+
+    return jsonify(list(estados))
 
 if __name__ == "__main__":
     app.run(debug=True, use_reloader=False)
