@@ -7,6 +7,8 @@ load_dotenv()
 
 app = Flask(__name__)
 
+app.json.ensure_ascii = False
+
 MONGO_URI = os.getenv("MONGO_URI")
 
 conexion = MongoClient(MONGO_URI)
@@ -30,7 +32,30 @@ def campos():
     return jsonify(list(documento.keys()))
 
 
+@app.route("/api/aprendicesPorNivel")
+def aprendicesPorNivel():
+    resultado = coleccion.aggregate([
+        {
+            "$group": {
+                "_id": "$NIVEL_DE_FORMACION",
+                "cantidad": {"$sum": 1}
+            }
+        }
+    ])
+
+    datos = []
+
+    for registro in resultado:
+        datos.append({
+            "Nivel": registro["_id"],
+            "Cantidad": registro["cantidad"]
+        })
+
+    return jsonify(datos)
+
+
+
+
 if __name__ == "__main__":
     app.run(debug=True, use_reloader=False)
-
 
