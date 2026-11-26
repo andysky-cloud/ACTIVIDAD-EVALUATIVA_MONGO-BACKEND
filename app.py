@@ -117,9 +117,27 @@ def aprendicesUnificacion():
         }
     ))
 
-    
+
+@app.route("/api/aprendicesPowerBI")
+def aprendicesPowerBI():
+
+    aprendices = list(coleccion.find(
+        {
+            "PROGRAMA": "VISUALIZACION DE DATOS USANDO POWER BI"
+        },
+        {
+            "_id": 0,
+            "PROGRAMA": 1,
+            "FICHA": 1,
+            "NOMBRE": 1,
+            "PRIMER_APELLIDO": 1,
+            "SEGUNDO_APELLIDO": 1
+        }
+    ))
 
     return jsonify(aprendices)
+
+
 
 if __name__ == "__main__":
     app.run(debug=True, use_reloader=False)
