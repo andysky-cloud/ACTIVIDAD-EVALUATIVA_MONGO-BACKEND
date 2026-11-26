@@ -1,0 +1,5 @@
+venv/
+.env
+__pycache__/
+*.pyc
+APRENDICES CTPI AGOSTO 2026.csv
