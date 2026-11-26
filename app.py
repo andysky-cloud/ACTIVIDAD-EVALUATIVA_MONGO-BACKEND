@@ -170,8 +170,18 @@ def aprendicesPorEstado():
             "$sort": {"_id": 1}
         }
     ])
-
     return jsonify(list(estados))
+
+
+@app.route("/api/programasComplementaria")
+def programasComplementaria():
+
+    programas = coleccion.distinct(
+        "PROGRAMA",
+        {"NIVEL_DE_FORMACION": "COMPLEMENTARIA VIRTUAL"}
+    )
+
+    return jsonify(programas)
 
 if __name__ == "__main__":
     app.run(debug=True, use_reloader=False)
