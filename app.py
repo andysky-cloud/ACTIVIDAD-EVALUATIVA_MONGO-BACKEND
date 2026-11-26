@@ -138,6 +138,20 @@ def aprendicesPowerBI():
     return jsonify(aprendices)
 
 
+@app.route("/api/cantidadAprendicesPowerBI")
+def cantidadAprendicesPowerBI():
+
+    cantidad = coleccion.count_documents({
+        "PROGRAMA": "VISUALIZACION DE DATOS USANDO POWER BI",
+        "ESTADO_APRENDIZ": "Certificado"
+    })
+
+    return jsonify({
+        "CantidadAprendices": cantidad
+    })
+
+
+
 
 if __name__ == "__main__":
     app.run(debug=True, use_reloader=False)
