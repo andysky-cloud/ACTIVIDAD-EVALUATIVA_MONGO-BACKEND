@@ -99,6 +99,26 @@ def aprendicesFicha(ficha, cantidad):
 
     return jsonify(aprendices)
 
+
+@app.route("/api/aprendicesUnificacion")
+def aprendicesUnificacion():
+
+    aprendices = list(coleccion.find(
+        {
+            "ESTADO_FICHA": "Terminada por unificación"
+        },
+        {
+            "_id": 0,
+            "FICHA": 1,
+            "NUMERO_DOCUMENTO": 1,
+            "NOMBRE": 1,
+            "PRIMER_APELLIDO": 1,
+            "SEGUNDO_APELLIDO": 1
+        }
+    ))
+
+    
+
     return jsonify(aprendices)
 
 if __name__ == "__main__":
